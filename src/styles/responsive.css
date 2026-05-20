@@ -1,0 +1,25 @@
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero_section {
+    padding: 40px 0;
+    text-align: center;
+  }
+  
+  .header_section .navbar {
+    flex-direction: column;
+  }
+  
+  .card {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  h2 {
+    font-size: 1.5rem;
+  }
+}

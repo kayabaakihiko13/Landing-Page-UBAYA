@@ -1,0 +1,45 @@
+.hero_section {
+  position: relative;
+  height: 100vh; /* ← full screen */
+  overflow: hidden;
+}
+
+.carousel,
+.carousel-inner,
+.carousel-item {
+  height: 100%;
+}
+
+.carousel-item {
+  background: linear-gradient(135deg, #001f4d 0%, #003366 50%, #0066cc 100%);
+  display: flex !important;
+  align-items: center;
+}
+
+.carousel-item .container {
+  color: var(--white);
+}
+
+.carousel-item h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  animation: fadeInUp 0.8s ease both;
+}
+
+.carousel-item p.lead {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  opacity: 0.9;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+
+.carousel-item .btn {
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.carousel-item img {
+  animation: fadeInUp 0.8s ease 0.3s both;
+  max-height: 400px;
+  object-fit: cover;
+}

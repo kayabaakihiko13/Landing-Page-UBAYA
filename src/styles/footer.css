@@ -1,0 +1,16 @@
+.footer_section{
+    max-width: 85vh;
+    overflow-y: auto;
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+}
+.footer_section .mb-4{ margin-top: 1rem !important;}
+.footer_section .mt-4{ margin-top: 1rem !important;}
+.footer_section .pt-4{ margin-top: 1rem !important;}
+
+/* untuk id gmap */
+#googleMap{
+    height: 150px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}

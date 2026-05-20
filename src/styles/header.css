@@ -1,0 +1,179 @@
+/* --- Base Header CSS untuk tampilan pada dekstop device--- */
+.header_section {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: transparent;
+  transition: all 0.2s ease-in-out; /* parameter percepat animasi */
+}
+
+/* navbar agar item melayang mendeteksi posisi nav */
+.navbar {
+  padding: 15px 0;
+  position: relative; 
+}
+
+/* Pewarnaan default saat berada di atas slider */
+.header_section .navbar-brand,
+.header_section .nav-link {
+  color: var(--white) !important;
+}
+
+/* Deteksi saat halaman di-scroll */
+.header_section.scrolled {
+  background: var(--white) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.header_section.scrolled .navbar-brand,
+.header_section.scrolled .nav-link {
+  color: #333333 !important; /* Warna teks berubah gelap saat discroll */
+}
+
+/* Memperbaiki warna tombol burger default saat di-scroll */
+.header_section.scrolled .navbar-toggler {
+  border-color: rgba(0,0,0,0.2);
+}
+.header_section.scrolled .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 0, 0, 0.7)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* ==========================================================================
+   FIX TOTAL MOBILE (Layar < 992px)
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  
+  /* Pastikan seluruh area header menutup bagian atas dengan warna biru solid */
+  .header_section {
+    background: #042b68 !important; /* Warna biru UBAYA */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 10px 0 !important;
+    margin: 0 !important;
+  }
+
+  /* FIX TYPO: Matikan transisi kalkulasi height bawaan Bootstrap agar anti-lag */
+  .collapsing {
+    height: auto !important;
+    transition: none !important;
+    display: none !important;
+  }
+
+  /* Mengunci susunan flexbox agar Logo di Kiri dan Hamburger di Kanan */
+  .navbar {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    position: relative;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+
+  /* Kunci Logo tetap rata kiri */
+  .navbar-brand {
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .navbar-brand img {
+    height: 45px;
+    width: 45px;
+  }
+
+  .navbar-brand span {
+    color: #ffffff !important;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  /* Kunci Hamburger tetap rata kanan */
+  .navbar-toggler {
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    border: 2px solid rgba(255,255,255,0.5) !important;
+    background: rgba(255,255,255,0.1) !important;
+  }
+
+  /* Dropdown Menu Tirai Melebar Sempurna */
+  .navbar-collapse {
+    position: absolute !important;
+    top: 100%; /* Pas turun di bawah baris header */
+    left: 0 !important;
+    width: 100% !important;
+    background: #042b68 !important; /* Warna biru yang sama agar menyatu */
+    padding: 20px 25px !important;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    z-index: 9999;
+
+    /* FIX: Kondisi Awal Animasi (Sebelum di-klik) */
+    display: block !important; /* Terpaksa block agar transisi GPU kebaca */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.15s ease-in-out, transform 0.15s ease-in-out, visibility 0.15s !important;
+    will-change: opacity, transform;
+  }
+
+  /* FIX: Kondisi Akhir Animasi (Setelah di-klik / Aktif) */
+  .navbar-collapse.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(11px) !important;
+
+  }
+
+  /* List item menu rata kiri di dalam tirai */
+  .navbar-nav {
+    text-align: left !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .navbar-nav .nav-item {
+    width: 100% !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .navbar-nav .nav-link {
+    padding: 15px 5px !important;
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9) !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  /* Memberi tanda panah (>) di kanan teks menu */
+  .navbar-nav .nav-link::after {
+    content: '›' !important;
+    font-size: 22px;
+    color: rgba(255, 255, 255, 0.4);
+    display: block !important;
+  }
+
+  /* Tombol Daftar Sekarang menyesuaikan lebar menu mobile */
+  .navbar-nav .btn-primary {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 12px 20px !important;
+    margin-top: 25px !important;
+    border-radius: 8px !important;
+    background-color: #ff6600 !important; /* Oranye kontras */
+    border: none !important;
+  }
+}
